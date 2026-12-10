@@ -9,4 +9,10 @@ researches a question and presents the answer with every source linked, and
 the sources. Answers are legal research for review by a qualified lawyer, not
 legal advice.
 
+Install in Claude Code (2.1.275 or later):
+
+```
+/plugin install legalmike --marketplace LegalMikeAI/legalmike-plugins
+```
+
 More: https://github.com/LegalMikeAI/legalmike-plugins · https://legalmike.ai

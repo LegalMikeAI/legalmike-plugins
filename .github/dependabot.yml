@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the actions in .github/workflows up to date (major versions). The CLI
+  # versions pinned in ci.yml (Claude Code, Codex, check-jsonschema) are raised
+  # by hand.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

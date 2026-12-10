@@ -1,0 +1,96 @@
+name: CI
+
+# Validates the plugin for both kinds of client on every pull request and push
+# to main, and tags a release on main when the version goes up. Each step is
+# one call to .github/scripts/ci.py, which runs the same way on a laptop.
+#
+#   Claude          .claude-plugin/plugin.json, .mcp.json   -> ci.py claude
+#   ChatGPT, Codex  plugin.json, mcp.json (Agent Plugins)    -> ci.py schemas, ci.py codex
+#
+# No secrets are needed: none of these checks calls a model.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. Every other run gets a
+# group of its own: GitHub keeps only one pending run per group, so a shared
+# group on main could drop a release waiting behind another run.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Pinned so a new CLI release cannot fail CI by surprise; raise them on purpose.
+  # (check-jsonschema is pinned in .github/scripts/manifests.py.)
+  CLAUDE_CODE_VERSION: 2.1.333
+  CODEX_VERSION: 0.174.0
+  DISABLE_AUTOUPDATER: 1
+
+jobs:
+  manifests:
+    name: Manifests and schemas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version check compares with the base commit
+          persist-credentials: false
+      - run: python3 .github/scripts/ci.py manifests --base "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }} # empty outside pull requests
+      - run: python3 .github/scripts/ci.py schemas
+
+  claude:
+    name: Claude
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+      - run: python3 .github/scripts/ci.py claude
+
+  codex:
+    name: Codex
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install -g "@openai/codex@$CODEX_VERSION"
+      - run: python3 .github/scripts/ci.py codex
+
+  release:
+    name: Release
+    needs: [manifests, claude, codex]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the tag and create the GitHub release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+      - run: python3 .github/scripts/ci.py release
+        env:
+          GH_TOKEN: ${{ github.token }}
