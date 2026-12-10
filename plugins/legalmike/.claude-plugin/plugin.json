@@ -1,6 +1,6 @@
 {
   "name": "legalmike",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make your case. From legal question to your advice, with the sources to back it.",
   "author": {
     "name": "LegalMike",
@@ -22,6 +22,7 @@
   "license": "PROPRIETARY",
   "privacyPolicyUrl": "https://legalmike.ai/privacyverklaring/",
   "displayName": "LegalMike",
+  "icon": "./assets/logo.png",
   "supportUrl": "https://legalmike.ai/support/",
   "documentationUrl": "https://github.com/LegalMikeAI/legalmike-plugins#readme",
   "termsOfServiceUrl": "https://legalmike.ai/gebruiksvoorwaarden/"

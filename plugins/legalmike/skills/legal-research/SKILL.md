@@ -42,7 +42,12 @@ jurist een standpunt verantwoorden: de uitspraak of het artikel is te openen.
    alleen als de gebruiker om een kort of een uitgebreid antwoord vraagt.
 5. **`restrict_to_sources`** alleen als de gebruiker zegt in welke bronnen
    gezocht moet worden.
-6. **Een antwoord duurt 30 tot 60 seconden.** Dat is de normale duur.
+6. **`language`** volgt de taal waar de gebruiker om vraagt ("antwoord in het
+   Engels", "answer in Dutch"), en anders de taal waarin de gebruiker schrijft:
+   `en` voor Engels. Anders blijft het veld leeg en is het antwoord Nederlands.
+   Het gaat om de gebruiker, niet om de taal van de bronnen of van een geplakte
+   tekst.
+7. **Een antwoord duurt 30 tot 60 seconden.** Dat is de normale duur.
 
 ## Het antwoord
 
@@ -61,8 +66,9 @@ jurist een standpunt verantwoorden: de uitspraak of het artikel is te openen.
 - **Een bron die niet bereikbaar was,** noemt het antwoord in één zin. Die zin
   hoort erbij: een antwoord zonder rechtspraak is iets anders dan een antwoord
   waarin de rechtspraak is gewogen.
-- **Taal.** Het antwoord is Nederlands. Met `language: "en"` komt het in het
-  Engels; juridische begrippen en geciteerde wetstekst blijven Nederlands.
+- **Taal.** Met `language: "en"` is de analyse Engels; juridische begrippen en
+  geciteerde wets- en rechtspraaktekst blijven Nederlands. Wat je zelf rond het
+  antwoord schrijft, staat in dezelfde taal als het antwoord.
 
 ## Foutcodes
 

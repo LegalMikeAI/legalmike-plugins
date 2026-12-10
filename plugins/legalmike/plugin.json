@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "legalmike",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make your case. From legal question to your advice, with the sources to back it.",
   "author": {
     "name": "LegalMike",
@@ -104,7 +104,7 @@
           "NL",
           "BE"
         ],
-        "release_notes": "First release: legal research in Dutch and EU law with a linked source for every citation, source passages, and the full text of statutes, rulings and EU acts.",
+        "release_notes": "Answers and citation checks now follow the language you ask for or write in: Dutch by default, English when you write or ask in English. Quoted statutory and judicial text stays in Dutch. A citation LegalMike cannot find is now marked Niet gevonden (Not found) instead of Bestaat niet.",
         "translations": {
           "nl-NL": {
             "subtitle": "Sta sterk in je zaak",

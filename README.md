@@ -21,14 +21,23 @@ the LegalMike service and adds two skills:
 **Claude** (claude.ai, Claude Desktop, Cowork): Customize → Plugins → Add
 marketplace, then enter `LegalMikeAI/legalmike-plugins`.
 
-**Claude Code:**
+**Claude Code** (2.1.275 or later):
 
 ```
-/plugin marketplace add LegalMikeAI/legalmike-plugins
-/plugin install legalmike@legalmike
+/plugin install legalmike --marketplace LegalMikeAI/legalmike-plugins
 ```
 
-**ChatGPT:** coming to the ChatGPT plugin directory.
+On older versions, run `/plugin marketplace add LegalMikeAI/legalmike-plugins`
+and then `/plugin install legalmike@legalmike`.
+
+**ChatGPT:** find LegalMike in the ChatGPT plugin directory.
+
+**Codex CLI:**
+
+```
+codex plugin marketplace add LegalMikeAI/legalmike-plugins
+codex plugin add legalmike@legalmike
+```
 
 On first use you sign in with your LegalMike account. No account yet? See
 [legalmike.ai](https://legalmike.ai).
@@ -41,8 +50,9 @@ Ask a legal question in your assistant, in Dutch or English. For example:
 - *Mag een werkgever een zieke werknemer ontslaan?*
 - *Check the citations in this memo.*
 
-Answers are in Dutch by default; ask for English and the analysis is written in
-English, while quoted statutory and judicial text stays in Dutch.
+Answers and citation checks follow the language you write in: Dutch by default,
+English when you write or ask in English. Quoted statutory and judicial text
+stays in Dutch.
 
 ## Legal research, not legal advice
 

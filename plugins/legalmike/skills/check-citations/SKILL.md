@@ -33,34 +33,44 @@ de bron zelf en zegt per verwijzing of die klopt.
 3. **Vergelijken.** Zegt de gevonden passage wat de tekst beweert? Het oordeel
    rust op de passage, niet op wat over de bron bekend is.
 4. **Een inhoudelijke bewering zonder bron** gaat, als de gebruiker die getoetst
-   wil hebben, als vraag naar `legalmike_reason`.
+   wil hebben, als vraag naar `legalmike_reason`; met `language: "en"` als het
+   oordeel Engels is (zie hieronder).
 
 ## Het oordeel
+
+Het oordeel staat in de taal waar de gebruiker om vraagt ("antwoord in het
+Engels"), en anders in de taal waarin de gebruiker schrijft; nooit in die van
+de gecontroleerde tekst. Een Engelse vraag over een Nederlands memo krijgt een
+Engels oordeel. Nederlands is de standaard.
 
 Eén tabel, één rij per verwijzing, in de volgorde van de tekst:
 
 | Verwijzing | Wat de tekst zegt | Oordeel | Bron |
 |---|---|---|---|
 
-Met precies deze oordelen:
+In het Engels: `Reference | What the text says | Verdict | Source`. Geciteerde
+bron- en tekstpassages blijven in hun eigen taal.
 
-- **Klopt**: de bron bestaat en zegt wat de tekst beweert.
-- **Klopt niet**: de bron bestaat maar zegt iets anders, met een kort citaat van
-  wat ze wel zegt.
-- **Bestaat niet**: LegalMike vindt geen bron met dit nummer. Een bron die
-  LegalMike niet heeft, kan toch bestaan; dit is een signaal, geen bewijs.
-- **Niet te verifiëren**: de bron is gevonden maar de passage zegt er niets
-  over, of een bron was niet bereikbaar.
+Met precies deze oordelen (Nederlands / Engels):
+
+- **Klopt** / **Correct**: de bron bestaat en zegt wat de tekst beweert.
+- **Klopt niet** / **Incorrect**: de bron bestaat maar zegt iets anders, met een
+  kort citaat van wat ze wel zegt.
+- **Niet gevonden** / **Not found**: LegalMike vindt geen bron met dit
+  nummer. Een bron die LegalMike niet heeft, kan toch bestaan; dit is een
+  signaal dat de verwijzing verzonnen kan zijn, geen bewijs.
+- **Niet te verifiëren** / **Cannot be verified**: de bron is gevonden maar de
+  passage zegt er niets over, of een bron was niet bereikbaar.
 
 In de kolom Bron staat de link uit het resultaat (`ecli_citations`,
 `non_ecli_citations` of de passage). Een **Klopt** heeft altijd een link.
 
-Daarna één zin: hoeveel verwijzingen kloppen, en welke als eerste hersteld
-moeten worden.
+Daarna één zin, in dezelfde taal: hoeveel verwijzingen kloppen, en welke als
+eerste hersteld moeten worden.
 
 ## Grenzen
 
-- Wat niet is opgezocht, is **Niet te verifiëren**.
+- Wat niet is opgezocht, is **Niet te verifiëren** (**Cannot be verified**).
 - De tekst blijft zoals hij is, tenzij de gebruiker om een herstelde versie
   vraagt. Die bevat dan alleen bronnen die in deze controle zijn gevonden, met
   hun link.

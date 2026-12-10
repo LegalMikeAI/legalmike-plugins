@@ -1,0 +1,38 @@
+name: Live checks
+
+# Checks what the plugin depends on outside this repository: that the MCP
+# server still asks for sign-in the way Claude and ChatGPT expect (OAuth
+# discovery, PKCE, client registration), and that every listing URL and README
+# link loads. Runs daily, so an outage or a moved privacy page shows up here
+# before a reviewer or user finds it.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  pull_request:
+    paths:
+      - ".claude-plugin/**"
+      - "plugins/**/.claude-plugin/**"
+      - "plugins/**/.mcp.json"
+      - "plugins/**/mcp.json"
+      - "plugins/**/plugin.json"
+      - "**/README.md"
+      - "CHANGELOG.md"
+      - ".github/scripts/live.py"
+      - ".github/scripts/common.py"
+      - ".github/workflows/live-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: MCP sign-in and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/ci.py live
